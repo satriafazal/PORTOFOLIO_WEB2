@@ -67,23 +67,15 @@ const isActive = (path) => {
   >
     <div class="max-w-[1280px] mx-auto px-6 h-full flex items-center justify-between">
       
-      <!-- Brand Logo / Typographic Wordmark: KELOMPOK 2 -->
+      <!-- Brand Wordmark: KELOMPOK 2 -->
       <router-link
         to="/"
-        class="flex items-center gap-3 group select-none focus:outline-none"
+        class="flex items-center group select-none focus:outline-none"
         @click="closeMobileMenu"
       >
-        <div class="w-8 h-8 rounded-full bg-ink dark:bg-canvas text-canvas dark:text-ink flex items-center justify-center font-bold text-xs tracking-wider font-mono">
-          K2
-        </div>
-        <div class="flex items-baseline gap-2">
-          <span class="font-sans font-bold text-base tracking-tight text-ink dark:text-canvas">
-            KELOMPOK 2
-          </span>
-          <span class="text-[10px] font-mono text-ink-muted uppercase tracking-wider hidden sm:inline">
-            / UI LANJUT
-          </span>
-        </div>
+        <span class="font-sans font-bold text-base tracking-tight text-ink dark:text-canvas">
+          KELOMPOK 2
+        </span>
       </router-link>
 
       <!-- Desktop Nav -->
@@ -109,7 +101,7 @@ const isActive = (path) => {
         <button
           type="button"
           @click="toggleErrorSimulation"
-          class="px-3 py-1 text-[11px] font-mono rounded-full bg-surface-subtle dark:bg-[#1A1C21] text-ink-muted hover:text-ink dark:hover:text-canvas transition-colors flex items-center gap-2 cursor-pointer focus:outline-none"
+          class="px-3 py-1 text-[11px] font-sans rounded-full bg-surface-subtle dark:bg-[#1A1C21] text-ink-muted hover:text-ink dark:hover:text-canvas transition-colors flex items-center gap-2 cursor-pointer focus:outline-none"
           :class="isSimulatingError && 'bg-red-500/10 text-red-600 dark:text-red-400 font-semibold'"
           title="Simulasi kegagalan MockAPI (status 500) untuk menguji penanganan error"
         >
@@ -181,7 +173,7 @@ const isActive = (path) => {
         <button
           type="button"
           @click="toggleErrorSimulation"
-          class="py-2 px-3 text-xs rounded-full bg-surface-subtle dark:bg-[#1A1C21] text-center font-mono focus:outline-none"
+          class="py-2 px-3 text-xs rounded-full bg-surface-subtle dark:bg-[#1A1C21] text-center font-sans focus:outline-none"
           :class="isSimulatingError ? 'text-red-500 font-semibold' : 'text-ink-muted'"
         >
           MockAPI Test: {{ isSimulatingError ? '500 Error' : '200 Normal' }}

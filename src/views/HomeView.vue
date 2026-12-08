@@ -39,10 +39,10 @@ const handleQuickSearch = (e) => {
 </script>
 
 <template>
-  <div class="space-y-24 sm:space-y-32 pb-24">
+  <div class="space-y-12 sm:space-y-16 pb-20">
     
     <!-- 1. Hero Section (Minimalist White SaaS + Flipped Video & White Gradient Overlay) -->
-    <section class="relative pt-32 pb-20 sm:pt-44 sm:pb-28 overflow-hidden">
+    <section class="relative pt-24 pb-8 sm:pt-32 sm:pb-12 overflow-hidden">
       
       <!-- Video Invertido scaleY(-1) com Gradient Overlay Branco -->
       <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -62,12 +62,6 @@ const handleQuickSearch = (e) => {
       </div>
 
       <div class="max-w-[1280px] mx-auto px-6 text-center">
-        
-        <!-- Editorial Micro Badge -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-subtle dark:bg-[#1E2026] border border-border text-[11px] font-mono text-ink-secondary dark:text-ink-muted mb-8 shadow-subtle">
-          <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-canvas"></span>
-          <span>UI Lanjut &bull; Tim Portofolio Kelompok</span>
-        </div>
 
         <!-- Headline: Geist Medium tracking -0.04em with Instrument Serif italic -->
         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-sans font-medium tracking-tightest text-ink dark:text-canvas leading-[1.08] max-w-4xl mx-auto mb-6">
@@ -75,14 +69,14 @@ const handleQuickSearch = (e) => {
         </h1>
 
         <!-- Subtitle / Deskripsi -->
-        <p class="text-base sm:text-lg text-ink-muted dark:text-ink-muted max-w-2xl mx-auto mb-10 leading-relaxed font-sans font-normal">
-          Koleksi karya dan studi kasus pengembangan web serta perancangan antarmuka digital dari Kelompok 2. Berfokus pada interaksi intuitif, estetika fungsional, dan arsitektur yang terstruktur.
+        <p class="text-base sm:text-lg text-ink-muted dark:text-ink-muted max-w-2xl mx-auto mb-9 leading-relaxed font-sans font-normal">
+          Koleksi karya web, desain antarmuka, dan studi kasus dari <span class="whitespace-nowrap">Kelompok 2.</span>
         </p>
 
         <!-- Input Quick Search Pill 40px Rounded dengan Tombol Multi-Layer -->
         <form
           @submit.prevent="handleQuickSearch"
-          class="max-w-xl mx-auto flex items-center p-1.5 rounded-full bg-neutral dark:bg-[#1A1C22] border border-border shadow-input mb-4"
+          class="max-w-xl mx-auto flex items-center p-1.5 rounded-full bg-neutral dark:bg-[#1A1C22] border border-border shadow-input"
         >
           <div class="pl-4 text-ink-muted">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -110,18 +104,13 @@ const handleQuickSearch = (e) => {
     <section class="max-w-[1280px] mx-auto px-6">
       
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-2">
-        <div>
-          <div class="text-xs font-mono text-ink-muted uppercase tracking-wider mb-1">
-            Karya Terpilih
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-sans font-semibold tracking-tight text-ink dark:text-canvas">
-            Highlight Proyek Unggulan
-          </h2>
-        </div>
+        <h2 class="text-2xl sm:text-3xl font-sans font-semibold tracking-tight text-ink dark:text-canvas">
+          Sorotan Proyek
+        </h2>
 
         <router-link
           to="/projects"
-          class="inline-flex items-center gap-1.5 text-xs font-mono text-ink dark:text-canvas hover:underline mt-2 md:mt-0"
+          class="inline-flex items-center gap-1.5 text-xs font-sans text-ink dark:text-canvas hover:underline mt-2 md:mt-0"
         >
           <span>Lihat Semua Proyek &rarr;</span>
         </router-link>
@@ -153,21 +142,18 @@ const handleQuickSearch = (e) => {
     <section class="max-w-[1280px] mx-auto px-6">
       <div class="rounded-card border border-border bg-surface-subtle dark:bg-[#181A20] p-8 sm:p-14 text-center shadow-card relative overflow-hidden">
         <div class="max-w-xl mx-auto space-y-4">
-          <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-            Kolaborasi Tim
-          </div>
           <h3 class="text-2xl sm:text-3xl font-sans font-medium text-ink dark:text-canvas tracking-tight">
             Enam Pengembang dengan <span class="font-serif italic font-normal text-[1.1em]">Keahlian Khusus</span>
           </h3>
           <p class="text-xs sm:text-sm text-ink-muted leading-relaxed font-sans">
-            Setiap anggota memegang tanggung jawab teknis spesifik mulai dari Project Lead, Frontend Architecture, UI/UX Design System, Cloud Backend, Mobile QA, hingga Integrasi AI.
+            Kenali anggota tim di balik setiap proyek yang kami rancang dan kembangkan.
           </p>
           <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
             <BaseButton to="/team" size="md" variant="primary">
-              Buka Profil Tim (6 Orang)
+              Lihat Tim
             </BaseButton>
             <BaseButton to="/contact" size="md" variant="secondary">
-              Hubungi Kontak
+              Hubungi Kami
             </BaseButton>
           </div>
         </div>

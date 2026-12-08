@@ -5,7 +5,7 @@ import BaseButton from '@/components/common/BaseButton.vue'
 <template>
   <div class="min-h-[70dvh] flex items-center justify-center px-6 py-20 text-center">
     <div class="max-w-md space-y-5">
-      <div class="font-mono text-xs text-ink-muted uppercase tracking-widest">
+      <div class="font-sans text-xs text-ink-muted uppercase tracking-widest">
         [ 404 &bull; Not Found ]
       </div>
 

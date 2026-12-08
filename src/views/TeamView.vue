@@ -33,15 +33,12 @@ onUnmounted(() => {
   <div class="max-w-[1280px] mx-auto px-6 py-16 space-y-12">
     
     <!-- Editorial Header Section -->
-    <div class="max-w-3xl space-y-3 pb-4">
-      <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-        Profil Tim &bull; 6 Spesialis
-      </div>
+    <div class="max-w-3xl space-y-2 pb-2">
       <h1 class="text-3xl sm:text-5xl font-sans font-medium tracking-tightest text-ink dark:text-canvas">
-        Anggota Kelompok <span class="font-serif italic font-normal text-[1.1em]">Pengembang</span>
+        Tim <span class="font-serif italic font-normal text-[1.1em]">Pengembang</span>
       </h1>
       <p class="text-sm text-ink-muted leading-relaxed font-sans max-w-xl">
-        Setiap anggota tim bertanggung jawab atas proyek mandiri dan berkontribusi lintas fungsi dalam integrasi arsitektur sistem.
+        Enam anggota dengan fokus keahlian dan proyek masing-masing.
       </p>
     </div>
 
@@ -73,21 +70,6 @@ onUnmounted(() => {
         :key="member.id"
         :member="member"
       />
-    </div>
-
-    <!-- Team Governance / Rubrik 20% Kinerja Tim -->
-    <div class="rounded-card bg-surface-subtle dark:bg-[#181A20] border border-border p-8 sm:p-10">
-      <div class="max-w-2xl space-y-3">
-        <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-          Dokumentasi Kerja Kelompok
-        </div>
-        <h3 class="font-sans font-semibold text-lg sm:text-xl text-ink dark:text-canvas tracking-tight">
-          Manajemen Tugas Berbasis Kanban (Jira &bull; GitHub Projects)
-        </h3>
-        <p class="text-xs sm:text-sm text-ink-muted leading-relaxed font-sans">
-          Seluruh siklus pengembangan dikelola dengan pembagian peran yang transparan: penugasan PIC (Person In Charge) per modul antarmuka, verifikasi pull request, dan pengujian fungsi berkala untuk memastikan standar ketercapaian 100% pada rubrik evaluasi.
-        </p>
-      </div>
     </div>
 
   </div>

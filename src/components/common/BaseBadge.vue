@@ -13,7 +13,7 @@ defineProps({
 
 <template>
   <span
-    class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-mono tracking-tight rounded-full transition-colors select-none"
+    class="inline-flex items-center px-2.5 py-0.5 text-[11px] font-sans tracking-tight rounded-full transition-colors select-none"
     :class="[
       variant === 'accent' && 'bg-ink/5 dark:bg-canvas/10 text-ink dark:text-canvas border border-ink/15 dark:border-white/20',
       variant === 'success' && 'bg-success-subtle text-success border border-success/20',

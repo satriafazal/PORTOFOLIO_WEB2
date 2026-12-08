@@ -101,7 +101,7 @@ const breadcrumbs = computed(() => {
     style="background-color: var(--color-bg);"
   >
     <div class="max-w-[1280px] mx-auto">
-      <nav class="flex items-center gap-2 text-xs font-mono text-ink-muted overflow-x-auto whitespace-nowrap scrollbar-none" aria-label="Breadcrumb">
+      <nav class="flex items-center gap-2 text-xs font-sans text-ink-muted overflow-x-auto whitespace-nowrap scrollbar-none" aria-label="Breadcrumb">
         
         <!-- Home Link -->
         <router-link

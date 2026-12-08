@@ -77,10 +77,8 @@ const memberProjects = computed(() => {
 
         <!-- Info -->
         <div class="space-y-3 flex-grow">
-          <div class="flex flex-wrap items-center gap-3">
-            <span class="text-xs font-mono text-ink-muted uppercase">Anggota #0{{ member.id }}</span>
-            <span class="text-xs font-mono text-ink-muted">&bull;</span>
-            <span class="text-xs font-mono text-ink-secondary dark:text-ink-muted">{{ member.role }}</span>
+          <div class="text-xs font-sans text-ink-secondary dark:text-ink-muted">
+            {{ member.role }}
           </div>
 
           <h1 class="text-3xl sm:text-4xl font-sans font-medium tracking-tight text-ink dark:text-canvas">
@@ -104,7 +102,7 @@ const memberProjects = computed(() => {
         </div>
 
         <!-- Action / Contacts -->
-        <div class="flex flex-col gap-2.5 w-full md:w-auto flex-shrink-0 font-mono text-xs">
+        <div class="flex flex-col gap-2.5 w-full md:w-auto flex-shrink-0 font-sans text-xs">
           <a
             :href="`mailto:${member.email}`"
             class="px-5 py-2.5 rounded-full bg-ink text-canvas dark:bg-canvas dark:text-ink text-center font-medium hover:opacity-90 transition"
@@ -134,11 +132,11 @@ const memberProjects = computed(() => {
       <!-- Contribution Banner -->
       <div class="mt-8 pt-6 border-t border-border/30 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-3">
         <div class="font-sans text-ink dark:text-canvas">
-          <strong class="font-medium text-ink-muted font-mono uppercase text-[11px] block sm:inline mr-2">Fokus Tugas:</strong>
+          <strong class="font-medium text-ink-muted font-sans uppercase text-[11px] block sm:inline mr-2">Fokus:</strong>
           {{ member.contribution }}
         </div>
-        <div class="font-mono text-ink-muted whitespace-nowrap">
-          [ Koleksi {{ memberProjects.length }} Proyek Terverifikasi ]
+        <div class="font-sans text-ink-muted whitespace-nowrap">
+          {{ memberProjects.length }} Proyek
         </div>
       </div>
     </div>
@@ -146,17 +144,12 @@ const memberProjects = computed(() => {
     <!-- Dynamic Projects Section -->
     <div class="space-y-6">
       <div class="flex items-center justify-between">
-        <div>
-          <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-            Karya Utama
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-sans font-medium tracking-tight text-ink dark:text-canvas">
-            {{ memberProjects.length }} Proyek Dikerjakan oleh <span class="font-serif italic font-normal text-[1.1em]">{{ member.name }}</span>
-          </h2>
-        </div>
+        <h2 class="text-2xl sm:text-3xl font-sans font-medium tracking-tight text-ink dark:text-canvas">
+          Proyek oleh <span class="font-serif italic font-normal text-[1.1em]">{{ member.name }}</span>
+        </h2>
         <router-link
           to="/team"
-          class="text-xs font-mono text-ink-muted hover:text-ink dark:hover:text-canvas transition"
+          class="text-xs font-sans text-ink-muted hover:text-ink dark:hover:text-canvas transition"
         >
           &larr; Lihat Semua Anggota
         </router-link>
@@ -169,7 +162,7 @@ const memberProjects = computed(() => {
           :project="project"
         />
       </div>
-      <div v-else class="p-8 rounded-card border border-border text-center text-sm font-mono text-ink-muted">
+      <div v-else class="p-8 rounded-card border border-border text-center text-sm font-sans text-ink-muted">
         Belum ada proyek yang ditampilkan untuk anggota ini.
       </div>
     </div>
@@ -177,7 +170,7 @@ const memberProjects = computed(() => {
 
   <!-- Member Not Found -->
   <div v-else class="py-20 text-center space-y-4">
-    <div class="font-mono text-xs text-ink-muted">[ 404 &bull; Anggota Tidak Ditemukan ]</div>
+    <div class="font-sans text-xs text-ink-muted">[ 404 &bull; Anggota Tidak Ditemukan ]</div>
     <h1 class="text-2xl font-sans font-medium text-ink dark:text-canvas">
       Data anggota tidak tersedia.
     </h1>

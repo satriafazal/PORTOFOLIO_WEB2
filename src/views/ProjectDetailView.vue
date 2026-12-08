@@ -4,7 +4,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProjectStore } from '@/stores/projects'
 import { useTeamStore } from '@/stores/team'
 import BaseBadge from '@/components/common/BaseBadge.vue'
-import BaseButton from '@/components/common/BaseButton.vue'
 import StateLoading from '@/components/common/StateLoading.vue'
 import StateError from '@/components/common/StateError.vue'
 
@@ -48,6 +47,40 @@ watch(() => route.params.id, () => {
 })
 
 const project = computed(() => projectStore.currentProject)
+
+const isValidExternalUrl = (url) => {
+  if (typeof url !== 'string') return false
+  const trimmed = url.trim()
+  return /^https?:\/\/.+/i.test(trimmed)
+}
+
+const hasGithubUrl = computed(() => isValidExternalUrl(project.value?.githubUrl))
+
+const hasLiveUrl = computed(() => {
+  const liveUrl = project.value?.liveUrl
+  if (!isValidExternalUrl(liveUrl)) return false
+
+  const hasCustomLabel = Boolean(
+    (project.value?.liveLabel || project.value?.demoLabel || project.value?.ctaLabel || '').trim()
+  )
+  if (!hasCustomLabel && hasGithubUrl.value && liveUrl.trim() === project.value.githubUrl.trim()) {
+    return false
+  }
+  return true
+})
+
+const liveButtonLabel = computed(() => {
+  const customLabel = project.value?.liveLabel || project.value?.demoLabel || project.value?.ctaLabel
+  if (typeof customLabel === 'string' && customLabel.trim()) {
+    return customLabel.trim()
+  }
+
+  const url = (project.value?.liveUrl || '').toLowerCase()
+  if (url.includes('figma.com')) return 'Lihat Desain'
+  if (url.includes('github.com')) return 'Lihat Repositori'
+  if (url.includes('youtube.com') || url.includes('youtu.be') || url.includes('loom.com')) return 'Lihat Demo'
+  return 'Kunjungi Proyek'
+})
 
 const activeImage = computed(() => {
   if (!project.value) return ''
@@ -107,7 +140,7 @@ const backTarget = computed(() => {
       <div>
         <router-link
           :to="backTarget.path"
-          class="inline-flex items-center gap-1.5 text-xs font-mono text-ink-muted hover:text-ink dark:hover:text-canvas transition focus:outline-none"
+          class="inline-flex items-center gap-1.5 text-xs font-sans text-ink-muted hover:text-ink dark:hover:text-canvas transition focus:outline-none"
         >
           <span>&larr; {{ backTarget.label }}</span>
         </router-link>
@@ -119,11 +152,8 @@ const backTarget = computed(() => {
           <BaseBadge variant="neutral">
             {{ project.category }}
           </BaseBadge>
-          <span class="text-xs font-mono text-ink-muted">
-            Status: <span class="text-success font-medium">{{ project.status }}</span>
-          </span>
-          <span class="text-xs font-mono text-ink-muted">
-            ID: #0{{ project.id }}
+          <span class="text-xs font-sans text-success font-medium">
+            {{ project.status }}
           </span>
         </div>
 
@@ -137,32 +167,34 @@ const backTarget = computed(() => {
             class="flex items-center gap-3 group focus:outline-none"
             title="Buka Profil Anggota"
           >
-            <div class="w-9 h-9 rounded-full bg-surface-subtle dark:bg-[#20232A] border border-border flex items-center justify-center font-mono text-xs font-semibold text-ink dark:text-canvas group-hover:scale-105 transition-transform">
+            <div class="w-9 h-9 rounded-full bg-surface-subtle dark:bg-[#20232A] border border-border flex items-center justify-center font-sans text-xs font-semibold text-ink dark:text-canvas group-hover:scale-105 transition-transform">
               {{ project.leadMemberName.split(' ').map(n => n[0]).join('') }}
             </div>
             <div>
-              <div class="text-[11px] font-mono text-ink-muted">Penanggung Jawab</div>
+              <div class="text-[11px] font-sans text-ink-muted">Pengembang</div>
               <div class="text-sm font-sans font-medium text-ink dark:text-canvas group-hover:underline">{{ project.leadMemberName }}</div>
             </div>
           </router-link>
 
           <!-- Action Buttons -->
-          <div class="flex items-center gap-2.5">
+          <div v-if="hasGithubUrl || hasLiveUrl" class="flex items-center gap-2.5">
             <a
-              :href="project.githubUrl"
+              v-if="hasGithubUrl"
+              :href="project.githubUrl.trim()"
               target="_blank"
               rel="noopener noreferrer"
-              class="px-4 py-2 text-xs font-mono rounded-full border border-border text-ink dark:text-canvas hover:border-ink/40 transition"
+              class="px-4 py-2 text-xs font-sans rounded-full border border-border text-ink dark:text-canvas hover:border-ink/40 transition"
             >
               GitHub Repo
             </a>
             <a
-              :href="project.liveUrl"
+              v-if="hasLiveUrl"
+              :href="project.liveUrl.trim()"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-multi-layer px-5 py-2 text-xs font-mono rounded-full"
+              class="btn-multi-layer px-5 py-2 text-xs font-sans rounded-full"
             >
-              Live Demo &rarr;
+              {{ liveButtonLabel }} &rarr;
             </a>
           </div>
         </div>
@@ -201,11 +233,8 @@ const backTarget = computed(() => {
           
           <!-- Latar Belakang -->
           <div class="space-y-3">
-            <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              01 / Konteks &amp; Masalah
-            </div>
             <h2 class="text-xl sm:text-2xl font-sans font-semibold text-ink dark:text-canvas tracking-tight">
-              Latar Belakang Proyek
+              Tentang Proyek
             </h2>
             <p class="text-sm sm:text-base text-ink-muted dark:text-ink-muted leading-relaxed font-sans pt-1">
               {{ project.description }}
@@ -214,11 +243,8 @@ const backTarget = computed(() => {
 
           <!-- Fitur Utama -->
           <div class="space-y-4">
-            <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              02 / Fungsionalitas
-            </div>
             <h2 class="text-xl sm:text-2xl font-sans font-semibold text-ink dark:text-canvas tracking-tight">
-              Spesifikasi Fitur
+              Fitur Utama
             </h2>
             <div class="space-y-2 pt-1">
               <div
@@ -226,7 +252,7 @@ const backTarget = computed(() => {
                 :key="idx"
                 class="flex items-start gap-3 p-3.5 rounded-xl bg-surface-subtle dark:bg-[#181A20] border border-border text-xs sm:text-sm text-ink dark:text-canvas font-sans"
               >
-                <span class="font-mono text-xs text-ink-muted mt-0.5">0{{ idx + 1 }}</span>
+                <span class="font-sans text-xs text-ink-muted mt-0.5">0{{ idx + 1 }}</span>
                 <span>{{ feat }}</span>
               </div>
             </div>
@@ -234,11 +260,8 @@ const backTarget = computed(() => {
 
           <!-- Kontribusi Anggota -->
           <div class="space-y-4">
-            <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
-              03 / Pembagian Peran
-            </div>
             <h2 class="text-xl sm:text-2xl font-sans font-semibold text-ink dark:text-canvas tracking-tight">
-              Kontribusi Anggota Tim
+              Kontributor
             </h2>
             <div class="space-y-2 pt-1">
               <div
@@ -257,7 +280,7 @@ const backTarget = computed(() => {
                     {{ contributor.name }}
                   </component>
                 </div>
-                <span class="text-xs font-mono text-ink-muted">
+                <span class="text-xs font-sans text-ink-muted">
                   {{ contributor.role }}
                 </span>
               </div>
@@ -271,7 +294,7 @@ const backTarget = computed(() => {
           
           <!-- Tech Stack -->
           <div class="bg-surface-subtle dark:bg-[#181A20] rounded-card border border-border p-6 space-y-3 shadow-card">
-            <div class="text-xs font-mono text-ink-muted uppercase tracking-wider">
+            <div class="text-xs font-sans text-ink-muted uppercase tracking-wider">
               Tech Stack
             </div>
             <div class="flex flex-wrap gap-1.5 pt-1">
@@ -283,14 +306,6 @@ const backTarget = computed(() => {
                 {{ tech }}
               </BaseBadge>
             </div>
-          </div>
-
-          <!-- Back Nav -->
-          <div class="rounded-card border border-border p-6 text-center space-y-3">
-            <div class="text-xs font-mono text-ink-muted">Navigasi Kembali</div>
-            <BaseButton :to="backTarget.path" variant="secondary" size="sm" class="w-full">
-              {{ backTarget.label }}
-            </BaseButton>
           </div>
 
         </div>
